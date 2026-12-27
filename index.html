@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="maple0u0 — Graduate student in economics and software engineer based in Japan.">
+<title>maple0u0</title>
+<style>
+  :root {
+    --bg: #ffffff;
+    --ink: #111113;
+    --muted: #66666e;
+    --faint: #9898a0;
+    --line: #ebebee;
+    --link-line: #d4d4d8;
+    color-scheme: light;
+  }
+  :root[data-theme="dark"] {
+    --bg: #0c0c0e;
+    --ink: #ededef;
+    --muted: #8e8e96;
+    --faint: #58585f;
+    --line: #1d1d21;
+    --link-line: #34343b;
+    color-scheme: dark;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    min-height: 100%;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+    font-size: 14px;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+    transition: background 0.15s ease, color 0.15s ease;
+  }
+
+  .page {
+    max-width: 540px;
+    margin: 0 auto;
+    padding: 72px 24px 64px;
+  }
+
+  header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 48px;
+  }
+  .name {
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+  }
+  .theme-btn {
+    background: none;
+    border: none;
+    color: var(--faint);
+    font: inherit;
+    font-size: 12px;
+    cursor: pointer;
+    padding: 2px 0;
+  }
+  .theme-btn:hover { color: var(--ink); }
+
+  .bio {
+    font-size: 14.5px;
+    line-height: 1.75;
+    color: var(--ink);
+  }
+  .bio + .bio {
+    margin-top: 10px;
+    font-size: 14px;
+    color: var(--muted);
+  }
+
+  section {
+    margin-top: 38px;
+    padding-top: 24px;
+    border-top: 1px solid var(--line);
+  }
+  h2 {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--faint);
+    margin-bottom: 12px;
+    letter-spacing: 0.01em;
+  }
+
+  .list {
+    list-style: none;
+    display: grid;
+    gap: 6px;
+    font-size: 14px;
+    color: var(--muted);
+  }
+
+  .notes {
+    font-size: 14px;
+    color: var(--muted);
+  }
+
+  .links {
+    display: flex;
+    gap: 20px;
+    font-size: 14px;
+  }
+  a {
+    color: var(--ink);
+    text-decoration: none;
+    border-bottom: 1px solid var(--link-line);
+    padding-bottom: 1px;
+    transition: border-color 0.15s ease;
+  }
+  a:hover {
+    border-bottom-color: var(--ink);
+  }
+
+  @media (max-width: 520px) {
+    .page { padding: 48px 20px 44px; }
+  }
+</style>
+<script>
+  (function () {
+    var saved = localStorage.getItem('theme');
+    var theme = saved || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    document.documentElement.setAttribute('data-theme', theme);
+  })();
+</script>
+</head>
+<body>
+  <div class="page">
+    <header>
+      <div class="name">maple0u0</div>
+      <button class="theme-btn" id="theme" type="button"></button>
+    </header>
+
+    <main>
+      <p class="bio">
+        Graduate student in economics and software engineer based in Japan.
+      </p>
+      <p class="bio">
+        Mostly building personal onchain tooling, data pipelines, and multi-chain automation in Go, Rust, and Python.
+      </p>
+
+      <section>
+        <h2>Working on</h2>
+        <ul class="list">
+          <li>Onchain market data &amp; replay pipelines</li>
+          <li>Multi-chain RPC &amp; rebalancing scripts</li>
+          <li>Accounting and reconciliation tools</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Notes</h2>
+        <p class="notes">
+          Nothing published yet. Planning to post occasional notes on
+          <a href="https://note.com/maple_arb" target="_blank" rel="noopener noreferrer">note</a>.
+        </p>
+      </section>
+
+      <section>
+        <h2>Links</h2>
+        <div class="links">
+          <a href="https://github.com/maple0u0" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="https://note.com/maple_arb" target="_blank" rel="noopener noreferrer">note</a>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    var root = document.documentElement;
+    var btn = document.getElementById('theme');
+    function sync() {
+      btn.textContent = root.getAttribute('data-theme') === 'dark' ? 'Light' : 'Dark';
+    }
+    btn.addEventListener('click', function () {
+      var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      root.setAttribute('data-theme', next);
+      localStorage.setItem('theme', next);
+      sync();
+    });
+    sync();
+  </script>
+</body>
+</html>
